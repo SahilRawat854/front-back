@@ -1,7 +1,7 @@
 // Authentication functionality for SpinGo Frontend
 class AuthManager {
     constructor() {
-        this.apiBaseUrl = 'http://localhost:8082/api';
+        this.apiBaseUrl = 'http://localhost:8080/api';
         this.tokenKey = 'spingo_token';
         this.userKey = 'spingo_user';
         this.init();
@@ -133,6 +133,11 @@ class AuthManager {
         } else {
             sessionStorage.setItem(this.tokenKey, result.token);
             sessionStorage.setItem(this.userKey, JSON.stringify(result.user));
+        }
+
+        // Also update the auth manager if available
+        if (window.authManager) {
+            window.authManager.saveUserToStorage(result.user);
         }
 
         this.showSuccess('Login successful! Redirecting...');

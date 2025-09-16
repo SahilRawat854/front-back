@@ -12,6 +12,7 @@
     
     <!-- Custom CSS -->
     <link href="css/style.css" rel="stylesheet">
+    <link href="css/dark-theme.css" rel="stylesheet">
 </head>
 <body>
     <!-- Navigation -->
@@ -65,56 +66,124 @@
         <div class="container py-5">
             <div class="row">
                 <div class="col-lg-8 mx-auto text-center mb-5">
-                    <h1 class="display-4 fw-bold mb-4">Browse Our Bike Collection</h1>
+                    <h1 class="display-4 fw-bold mb-4">Browse & Find Bikes</h1>
                     <p class="lead text-muted">
                         Choose from our premium selection of bikes. All bikes are regularly maintained and come with comprehensive insurance.
                     </p>
                 </div>
             </div>
 
-            <!-- Filter Section -->
+            <!-- Browse/Filter Toggle -->
             <div class="row mb-4">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-center gap-3">
+                                <button class="btn btn-outline-primary" id="browseModeBtn" onclick="bikesManager.toggleMode('browse')">
+                                    <i class="fas fa-th-large"></i> Browse All Bikes
+                                </button>
+                                <button class="btn btn-primary" id="filterModeBtn" onclick="bikesManager.toggleMode('filter')">
+                                    <i class="fas fa-search"></i> Find Specific Bikes
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filter Section -->
+            <div class="row mb-4" id="filterSection">
                 <div class="col-12">
                     <div class="card">
                         <div class="card-body">
                             <div class="row g-3">
                                 <div class="col-md-3">
-                                    <label for="makeFilter" class="form-label">Make</label>
-                                    <select class="form-select" id="makeFilter">
-                                        <option value="">All Makes</option>
-                                        <option value="Honda">Honda</option>
-                                        <option value="Yamaha">Yamaha</option>
-                                        <option value="Kawasaki">Kawasaki</option>
-                                        <option value="Suzuki">Suzuki</option>
+                                    <label for="cityFilter" class="form-label">City</label>
+                                    <select class="form-select" id="cityFilter">
+                                        <option value="">All Cities</option>
+                                        <option value="Mumbai">Mumbai</option>
+                                        <option value="Delhi">Delhi</option>
+                                        <option value="Bangalore">Bangalore</option>
+                                        <option value="Chennai">Chennai</option>
+                                        <option value="Kolkata">Kolkata</option>
+                                        <option value="Hyderabad">Hyderabad</option>
+                                        <option value="Pune">Pune</option>
+                                        <option value="Ahmedabad">Ahmedabad</option>
                                     </select>
                                 </div>
                                 <div class="col-md-3">
-                                    <label for="typeFilter" class="form-label">Type</label>
-                                    <select class="form-select" id="typeFilter">
-                                        <option value="">All Types</option>
-                                        <option value="SPORT">Sport</option>
-                                        <option value="CRUISER">Cruiser</option>
-                                        <option value="TOURING">Touring</option>
-                                        <option value="STANDARD">Standard</option>
+                                    <label for="pickupDate" class="form-label">Pick Up Date</label>
+                                    <input type="date" class="form-control" id="pickupDate" min="">
+                                </div>
+                                <div class="col-md-3">
+                                    <label for="pickTime" class="form-label">Pick Time</label>
+                                    <select class="form-select" id="pickTime">
+                                        <option value="">Select Hour</option>
+                                        <option value="00:00">12:00 AM</option>
+                                        <option value="01:00">01:00 AM</option>
+                                        <option value="02:00">02:00 AM</option>
+                                        <option value="03:00">03:00 AM</option>
+                                        <option value="04:00">04:00 AM</option>
+                                        <option value="05:00">05:00 AM</option>
+                                        <option value="06:00">06:00 AM</option>
+                                        <option value="07:00">07:00 AM</option>
+                                        <option value="08:00">08:00 AM</option>
+                                        <option value="09:00">09:00 AM</option>
+                                        <option value="10:00">10:00 AM</option>
+                                        <option value="11:00">11:00 AM</option>
+                                        <option value="12:00">12:00 PM</option>
+                                        <option value="13:00">01:00 PM</option>
+                                        <option value="14:00">02:00 PM</option>
+                                        <option value="15:00">03:00 PM</option>
+                                        <option value="16:00">04:00 PM</option>
+                                        <option value="17:00">05:00 PM</option>
+                                        <option value="18:00">06:00 PM</option>
+                                        <option value="19:00">07:00 PM</option>
+                                        <option value="20:00">08:00 PM</option>
+                                        <option value="21:00">09:00 PM</option>
+                                        <option value="22:00">10:00 PM</option>
+                                        <option value="23:00">11:00 PM</option>
                                     </select>
                                 </div>
                                 <div class="col-md-3">
-                                    <label for="bookingDate" class="form-label">Booking Date</label>
-                                    <input type="date" class="form-control" id="bookingDate" min="">
-                                </div>
-                                <div class="col-md-3">
-                                    <label for="pickupTime" class="form-label">Pickup Time</label>
-                                    <input type="time" class="form-control" id="pickupTime">
+                                    <label for="dropOffDate" class="form-label">Drop Off Date</label>
+                                    <input type="date" class="form-control" id="dropOffDate" min="">
                                 </div>
                                 <div class="col-md-3">
                                     <label for="dropTime" class="form-label">Drop Time</label>
-                                    <input type="time" class="form-control" id="dropTime">
+                                    <select class="form-select" id="dropTime">
+                                        <option value="">Select Hour</option>
+                                        <option value="00:00">12:00 AM</option>
+                                        <option value="01:00">01:00 AM</option>
+                                        <option value="02:00">02:00 AM</option>
+                                        <option value="03:00">03:00 AM</option>
+                                        <option value="04:00">04:00 AM</option>
+                                        <option value="05:00">05:00 AM</option>
+                                        <option value="06:00">06:00 AM</option>
+                                        <option value="07:00">07:00 AM</option>
+                                        <option value="08:00">08:00 AM</option>
+                                        <option value="09:00">09:00 AM</option>
+                                        <option value="10:00">10:00 AM</option>
+                                        <option value="11:00">11:00 AM</option>
+                                        <option value="12:00">12:00 PM</option>
+                                        <option value="13:00">01:00 PM</option>
+                                        <option value="14:00">02:00 PM</option>
+                                        <option value="15:00">03:00 PM</option>
+                                        <option value="16:00">04:00 PM</option>
+                                        <option value="17:00">05:00 PM</option>
+                                        <option value="18:00">06:00 PM</option>
+                                        <option value="19:00">07:00 PM</option>
+                                        <option value="20:00">08:00 PM</option>
+                                        <option value="21:00">09:00 PM</option>
+                                        <option value="22:00">10:00 PM</option>
+                                        <option value="23:00">11:00 PM</option>
+                                    </select>
                                 </div>
                                 <div class="col-md-3">
                                     <label class="form-label">&nbsp;</label>
                                     <div class="d-grid">
                                         <button class="btn btn-primary" onclick="filterBikes()">
-                                            <i class="fas fa-filter"></i> Filter
+                                            <i class="fas fa-search"></i> Find Bikes
                                         </button>
                                     </div>
                                 </div>

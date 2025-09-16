@@ -9,7 +9,7 @@ class BookingManager {
             helmet: false,
             delivery: false
         };
-        this.basePrice = 1660; // Base hourly rate
+        this.basePrice = 500; // Base hourly rate
         this.init();
     }
 

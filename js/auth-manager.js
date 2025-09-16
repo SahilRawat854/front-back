@@ -117,15 +117,15 @@ class AuthManager {
         
         const role = this.currentUser.role;
         switch (role) {
-            case 'admin':
+            case 'ADMIN':
                 return 'admin-dashboard.html';
-            case 'individual-owner':
+            case 'INDIVIDUAL_OWNER':
                 return 'individual-owner-dashboard.html';
-            case 'rental-business':
+            case 'RENTAL_BUSINESS':
                 return 'rental-business-dashboard.html';
-            case 'delivery-partner':
+            case 'DELIVERY_PARTNER':
                 return 'delivery-dashboard.html';
-            case 'customer':
+            case 'CUSTOMER':
             default:
                 return 'dashboard.html';
         }
@@ -157,15 +157,17 @@ class AuthManager {
     loginUser(email, password, role) {
         // In a real application, this would make an API call
         const users = {
-            'admin@spingo.com': { name: 'Admin User', role: 'admin', email: 'admin@spingo.com' },
-            'owner@spingo.com': { name: 'John Owner', role: 'individual-owner', email: 'owner@spingo.com' },
-            'business@spingo.com': { name: 'Business Owner', role: 'rental-business', email: 'business@spingo.com' },
-            'delivery@spingo.com': { name: 'Delivery Partner', role: 'delivery-partner', email: 'delivery@spingo.com' },
-            'customer@spingo.com': { name: 'Customer User', role: 'customer', email: 'customer@spingo.com' }
+            'admin@spingo.com': { name: 'Admin User', role: 'ADMIN', email: 'admin@spingo.com' },
+            'mike@example.com': { name: 'Mike Johnson', role: 'INDIVIDUAL_OWNER', email: 'mike@example.com' },
+            'sarah@example.com': { name: 'Sarah Wilson', role: 'RENTAL_BUSINESS', email: 'sarah@example.com' },
+            'tom@example.com': { name: 'Tom Brown', role: 'DELIVERY_PARTNER', email: 'tom@example.com' },
+            'john@example.com': { name: 'John Doe', role: 'CUSTOMER', email: 'john@example.com' },
+            'jane@example.com': { name: 'Jane Smith', role: 'CUSTOMER', email: 'jane@example.com' },
+            'alice@example.com': { name: 'Alice Johnson', role: 'CUSTOMER', email: 'alice@example.com' }
         };
 
         const user = users[email];
-        if (user && user.role === role) {
+        if (user && user.role === role.toUpperCase()) {
             this.saveUserToStorage(user);
             return { success: true, user: user };
         }

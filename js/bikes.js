@@ -3,6 +3,7 @@ class BikesManager {
     constructor() {
         this.allBikes = [];
         this.filteredBikes = [];
+        this.currentMode = 'filter'; // 'browse' or 'filter'
         this.init();
     }
 
@@ -50,54 +51,58 @@ class BikesManager {
         return [
             {
                 id: 1,
-                make: 'Honda',
+                brand: 'Honda',
                 model: 'CBR600RR',
                 year: 2023,
                 type: 'SPORT',
-                basePriceHourly: 2075,
-                basePriceDaily: 12450,
-                basePriceMonthly: 249000,
+                city: 'Mumbai',
+                pricePerHour: 500,
+                pricePerDay: 3000,
+                pricePerMonth: 60000,
                 description: 'High-performance sports bike perfect for city rides',
-                status: { displayName: 'Available' },
+                status: 'AVAILABLE',
                 imageUrl: 'https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=500&h=300&fit=crop&crop=center'
             },
             {
                 id: 2,
-                make: 'Yamaha',
-                model: 'MT-07',
+                brand: 'Yamaha',
+                model: 'R1',
                 year: 2023,
-                type: 'STANDARD',
-                basePriceHourly: 1660,
-                basePriceDaily: 9960,
-                basePriceMonthly: 207500,
-                description: 'Naked bike with excellent handling and comfort',
-                status: { displayName: 'Available' },
+                type: 'SPORT',
+                city: 'Delhi',
+                pricePerHour: 600,
+                pricePerDay: 3600,
+                pricePerMonth: 72000,
+                description: 'Racing-inspired sport bike with advanced technology',
+                status: 'AVAILABLE',
                 imageUrl: 'https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?w=500&h=300&fit=crop&crop=center'
             },
             {
                 id: 3,
-                make: 'Kawasaki',
-                model: 'Ninja 650',
+                brand: 'Kawasaki',
+                model: 'Ninja',
                 year: 2023,
                 type: 'SPORT',
-                basePriceHourly: 1826,
-                basePriceDaily: 10790,
-                basePriceMonthly: 224100,
-                description: 'Sport touring bike ideal for longer rides',
-                status: { displayName: 'Available' },
+                city: 'Mumbai',
+                pricePerHour: 550,
+                pricePerDay: 3300,
+                pricePerMonth: 66000,
+                description: 'Legendary Ninja series for adrenaline seekers',
+                status: 'AVAILABLE',
                 imageUrl: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=500&h=300&fit=crop&crop=center'
             },
             {
                 id: 4,
-                make: 'Honda',
+                brand: 'Honda',
                 model: 'Shadow',
                 year: 2023,
                 type: 'CRUISER',
-                basePriceHourly: 1494,
-                basePriceDaily: 8300,
-                basePriceMonthly: 166000,
+                city: 'Chennai',
+                pricePerHour: 400,
+                pricePerDay: 2400,
+                pricePerMonth: 48000,
                 description: 'Classic cruiser for comfortable long rides',
-                status: { displayName: 'Available' },
+                status: 'AVAILABLE',
                 imageUrl: 'https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=500&h=300&fit=crop&crop=center'
             },
             {
@@ -106,6 +111,7 @@ class BikesManager {
                 model: 'GSX-R750',
                 year: 2023,
                 type: 'SPORT',
+                city: 'Mumbai',
                 basePriceHourly: 30,
                 basePriceDaily: 180,
                 basePriceMonthly: 3500,
@@ -119,12 +125,97 @@ class BikesManager {
                 model: 'FJR1300',
                 year: 2023,
                 type: 'TOURING',
+                city: 'Kolkata',
                 basePriceHourly: 28,
                 basePriceDaily: 160,
                 basePriceMonthly: 3200,
                 description: 'Premium touring bike for long-distance comfort',
                 status: { displayName: 'Available' },
                 imageUrl: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=500&h=300&fit=crop&crop=center'
+            },
+            {
+                id: 7,
+                make: 'Ducati',
+                model: 'Monster 821',
+                year: 2023,
+                type: 'SPORT',
+                city: 'Hyderabad',
+                basePriceHourly: 3320,
+                basePriceDaily: 19920,
+                basePriceMonthly: 398400,
+                description: 'Italian masterpiece with exceptional performance',
+                status: { displayName: 'Available' },
+                imageUrl: 'https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=500&h=300&fit=crop&crop=center'
+            },
+            {
+                id: 8,
+                make: 'BMW',
+                model: 'G 310 R',
+                year: 2023,
+                type: 'STANDARD',
+                city: 'Pune',
+                basePriceHourly: 1490,
+                basePriceDaily: 8940,
+                basePriceMonthly: 178800,
+                description: 'German engineering meets urban mobility',
+                status: { displayName: 'Available' },
+                imageUrl: 'https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=500&h=300&fit=crop&crop=center'
+            },
+            {
+                id: 9,
+                make: 'KTM',
+                model: 'Duke 390',
+                year: 2023,
+                type: 'STANDARD',
+                city: 'Ahmedabad',
+                basePriceHourly: 1660,
+                basePriceDaily: 9960,
+                basePriceMonthly: 199200,
+                description: 'Ready to Race - Austrian precision and power',
+                status: { displayName: 'Available' },
+                imageUrl: 'https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=500&h=300&fit=crop&crop=center'
+            },
+            {
+                id: 10,
+                make: 'Royal Enfield',
+                model: 'Classic 350',
+                year: 2023,
+                type: 'CRUISER',
+                city: 'Delhi',
+                basePriceHourly: 830,
+                basePriceDaily: 4980,
+                basePriceMonthly: 99600,
+                description: 'Timeless classic with modern reliability',
+                status: { displayName: 'Available' },
+                imageUrl: 'https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=500&h=300&fit=crop&crop=center'
+            },
+            {
+                id: 11,
+                make: 'Harley-Davidson',
+                model: 'Street 750',
+                year: 2023,
+                type: 'CRUISER',
+                city: 'Bangalore',
+                basePriceHourly: 2490,
+                basePriceDaily: 14940,
+                basePriceMonthly: 298800,
+                description: 'Classic cruiser with iconic Harley-Davidson styling',
+                status: { displayName: 'Available' },
+                imageUrl: 'https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=500&h=300&fit=crop&crop=center'
+            },
+            {
+                id: 12,
+                make: 'Aprilia',
+                model: 'RS 660',
+                year: 2023,
+                type: 'SPORT',
+                city: 'Mumbai',
+                basePriceHourly: 2900,
+                basePriceDaily: 17400,
+                basePriceMonthly: 348000,
+                description: 'Italian racing heritage meets modern technology',
+                status: { displayName: 'Available' },
+                imageUrl: 'https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=500&h=300&fit=crop&crop=center'
             }
         ];
     }
@@ -152,34 +243,34 @@ class BikesManager {
         const col = document.createElement('div');
         col.className = 'col-lg-4 col-md-6 mb-4';
 
-        const statusClass = bike.status.displayName === 'Available' ? 'bg-success' : 'bg-warning';
+        const statusClass = bike.status === 'AVAILABLE' ? 'bg-success' : 'bg-warning';
         const typeDisplay = this.getTypeDisplayName(bike.type);
 
         col.innerHTML = `
             <div class="card bike-card h-100" data-bike-id="${bike.id}">
-                <img src="https://via.placeholder.com/400x250/007bff/ffffff?text=${bike.make}+${bike.model}" 
-                     class="card-img-top" alt="${bike.make} ${bike.model}" style="height: 250px; object-fit: cover;">
+                <img src="${bike.imageUrl || 'https://via.placeholder.com/400x250/007bff/ffffff?text=' + bike.brand + '+' + bike.model}" 
+                     class="card-img-top" alt="${bike.brand} ${bike.model}" style="height: 250px; object-fit: cover;">
                 <div class="card-body">
                     <div class="d-flex justify-content-between align-items-start mb-2">
-                        <h5 class="card-title">${bike.year} ${bike.make} ${bike.model}</h5>
-                        <span class="badge ${statusClass} status-badge">${bike.status.displayName}</span>
+                        <h5 class="card-title">${bike.year} ${bike.brand} ${bike.model}</h5>
+                        <span class="badge ${statusClass} status-badge">${bike.status === 'AVAILABLE' ? 'Available' : bike.status}</span>
                     </div>
                     <p class="text-muted small mb-2">
-                        <i class="fas fa-tag"></i> ${typeDisplay}
+                        <i class="fas fa-tag"></i> ${typeDisplay} | <i class="fas fa-map-marker-alt"></i> ${bike.city}
                     </p>
                     <p class="card-text text-muted">${bike.description}</p>
                     <div class="row text-center mb-3">
                         <div class="col-4">
                             <small class="text-muted">Hourly</small>
-                            <div class="fw-bold text-primary">₹${bike.basePriceHourly.toLocaleString()}</div>
+                            <div class="fw-bold text-primary">₹${bike.pricePerHour.toLocaleString()}</div>
                         </div>
                         <div class="col-4">
                             <small class="text-muted">Daily</small>
-                            <div class="fw-bold text-primary">₹${bike.basePriceDaily.toLocaleString()}</div>
+                            <div class="fw-bold text-primary">₹${bike.pricePerDay.toLocaleString()}</div>
                         </div>
                         <div class="col-4">
                             <small class="text-muted">Monthly</small>
-                            <div class="fw-bold text-primary">₹${bike.basePriceMonthly.toLocaleString()}</div>
+                            <div class="fw-bold text-primary">₹${bike.pricePerMonth.toLocaleString()}</div>
                         </div>
                     </div>
                     <div class="text-center mt-3" id="totalPrice-${bike.id}" style="display: none;">
@@ -223,16 +314,11 @@ class BikesManager {
     }
 
     filterBikes() {
-        const makeFilter = document.getElementById('makeFilter').value;
-        const typeFilter = document.getElementById('typeFilter').value;
-        const priceFilter = document.getElementById('priceFilter').value;
+        const cityFilter = document.getElementById('cityFilter').value;
 
         this.filteredBikes = this.allBikes.filter(bike => {
-            const matchesMake = !makeFilter || bike.make === makeFilter;
-            const matchesType = !typeFilter || bike.type === typeFilter;
-            const matchesPrice = !priceFilter || bike.basePriceHourly <= parseInt(priceFilter);
-
-            return matchesMake && matchesType && matchesPrice;
+            const matchesCity = !cityFilter || bike.city === cityFilter;
+            return matchesCity;
         });
 
         this.renderBikes();
@@ -249,28 +335,27 @@ class BikesManager {
     rentBike(bikeId) {
         if (window.authManager && window.authManager.isAuthenticated()) {
             // Get booking details from the form
-            const bookingDate = document.getElementById('bookingDate').value;
-            const pickupTime = document.getElementById('pickupTime').value;
+            const pickupDate = document.getElementById('pickupDate').value;
+            const pickTime = document.getElementById('pickTime').value;
+            const dropOffDate = document.getElementById('dropOffDate').value;
             const dropTime = document.getElementById('dropTime').value;
             
-            if (!bookingDate || !pickupTime || !dropTime) {
-                this.showAlert('Please select booking date, pickup time, and drop time', 'warning');
+            if (!pickupDate || !pickTime || !dropOffDate || !dropTime) {
+                this.showAlert('Please select pickup date, pick time, drop off date, and drop time', 'warning');
                 return;
             }
             
             // Calculate duration
-            const pickupDateTime = new Date(`${bookingDate}T${pickupTime}`);
-            const dropDateTime = new Date(`${bookingDate}T${dropTime}`);
-            if (dropDateTime <= pickupDateTime) {
-                dropDateTime.setDate(dropDateTime.getDate() + 1);
-            }
+            const pickupDateTime = new Date(`${pickupDate}T${pickTime}`);
+            const dropDateTime = new Date(`${dropOffDate}T${dropTime}`);
             const hours = Math.ceil((dropDateTime - pickupDateTime) / (1000 * 60 * 60));
             
             // Store booking details in session storage
             const bookingDetails = {
                 bikeId: bikeId,
-                date: bookingDate,
-                pickupTime: pickupTime,
+                pickupDate: pickupDate,
+                pickTime: pickTime,
+                dropOffDate: dropOffDate,
                 dropTime: dropTime,
                 duration: hours
             };
@@ -305,12 +390,12 @@ class BikesManager {
         // Create cart item
         const cartItem = {
             id: bike.id,
-            name: `${bike.year} ${bike.make} ${bike.model}`,
+            name: `${bike.year} ${bike.brand} ${bike.model}`,
             image: bike.imageUrl || 'https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=400&h=300&fit=crop&crop=center',
-            price: bike.basePriceHourly,
+            price: bike.pricePerHour,
             duration: 4, // Default 4 hours
             quantity: 1,
-            totalPrice: bike.basePriceHourly * 4,
+            totalPrice: bike.pricePerHour * 4,
             features: [bike.type, 'Premium', 'Well Maintained']
         };
 
@@ -334,7 +419,7 @@ class BikesManager {
         localStorage.setItem('spinGoCart', JSON.stringify(cartItems));
 
         // Show success message
-        this.showAlert(`${bike.make} ${bike.model} added to cart!`, 'success');
+        this.showAlert(`${bike.brand} ${bike.model} added to cart!`, 'success');
 
         // Update cart count in navigation (if exists)
         this.updateCartCount(cartItems.length);
@@ -376,61 +461,108 @@ class BikesManager {
 
     setupEventListeners() {
         // Auto-filter when dropdowns change
-        document.getElementById('makeFilter')?.addEventListener('change', () => this.filterBikes());
-        document.getElementById('typeFilter')?.addEventListener('change', () => this.filterBikes());
+        document.getElementById('cityFilter')?.addEventListener('change', () => this.filterBikes());
         
         // Date and time change listeners
-        document.getElementById('bookingDate')?.addEventListener('change', () => this.calculateTimeAndUpdatePricing());
-        document.getElementById('pickupTime')?.addEventListener('change', () => this.calculateTimeAndUpdatePricing());
+        document.getElementById('pickupDate')?.addEventListener('change', () => this.calculateTimeAndUpdatePricing());
+        document.getElementById('pickTime')?.addEventListener('change', () => this.calculateTimeAndUpdatePricing());
+        document.getElementById('dropOffDate')?.addEventListener('change', () => this.calculateTimeAndUpdatePricing());
         document.getElementById('dropTime')?.addEventListener('change', () => this.calculateTimeAndUpdatePricing());
         
         // Set minimum date to today
         this.setMinDate();
+        
+        // Initialize mode
+        this.updateModeDisplay();
+    }
+
+    toggleMode(mode) {
+        this.currentMode = mode;
+        this.updateModeDisplay();
+        
+        if (mode === 'browse') {
+            this.loadAllBikes();
+        } else {
+            this.filterBikes();
+        }
+    }
+
+    updateModeDisplay() {
+        const browseBtn = document.getElementById('browseModeBtn');
+        const filterBtn = document.getElementById('filterModeBtn');
+        const filterSection = document.getElementById('filterSection');
+        
+        if (this.currentMode === 'browse') {
+            browseBtn.className = 'btn btn-primary';
+            filterBtn.className = 'btn btn-outline-primary';
+            filterSection.style.display = 'none';
+        } else {
+            browseBtn.className = 'btn btn-outline-primary';
+            filterBtn.className = 'btn btn-primary';
+            filterSection.style.display = 'block';
+        }
+    }
+
+    loadAllBikes() {
+        this.filteredBikes = [...this.allBikes];
+        this.renderBikes();
     }
 
     setMinDate() {
-        const dateInput = document.getElementById('bookingDate');
-        if (dateInput) {
+        const pickupDateInput = document.getElementById('pickupDate');
+        const dropOffDateInput = document.getElementById('dropOffDate');
+        
+        if (pickupDateInput) {
             const today = new Date();
             const tomorrow = new Date(today);
             tomorrow.setDate(tomorrow.getDate() + 1);
-            dateInput.min = tomorrow.toISOString().split('T')[0];
+            pickupDateInput.min = tomorrow.toISOString().split('T')[0];
+        }
+        
+        if (dropOffDateInput) {
+            const today = new Date();
+            const tomorrow = new Date(today);
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            dropOffDateInput.min = tomorrow.toISOString().split('T')[0];
         }
     }
 
     calculateTimeAndUpdatePricing() {
-        const pickupTime = document.getElementById('pickupTime').value;
+        const pickTime = document.getElementById('pickTime').value;
         const dropTime = document.getElementById('dropTime').value;
-        const bookingDate = document.getElementById('bookingDate').value;
+        const pickupDate = document.getElementById('pickupDate').value;
+        const dropOffDate = document.getElementById('dropOffDate').value;
         
-        if (!pickupTime || !dropTime || !bookingDate) {
+        if (!pickTime || !dropTime || !pickupDate || !dropOffDate) {
             this.hideTimeCalculation();
             return;
         }
 
         // Calculate time difference
-        const pickupDateTime = new Date(`${bookingDate}T${pickupTime}`);
-        const dropDateTime = new Date(`${bookingDate}T${dropTime}`);
-        
-        // Handle overnight rentals
-        if (dropDateTime <= pickupDateTime) {
-            dropDateTime.setDate(dropDateTime.getDate() + 1);
-        }
+        const pickupDateTime = new Date(`${pickupDate}T${pickTime}`);
+        const dropDateTime = new Date(`${dropOffDate}T${dropTime}`);
         
         const timeDiffMs = dropDateTime - pickupDateTime;
         const hours = Math.ceil(timeDiffMs / (1000 * 60 * 60));
         
-        this.displayTimeCalculation(hours, pickupTime, dropTime);
+        this.displayTimeCalculation(hours, pickTime, dropTime, pickupDate, dropOffDate);
         this.updateBikePricing(hours);
     }
 
-    displayTimeCalculation(hours, pickupTime, dropTime) {
+    displayTimeCalculation(hours, pickTime, dropTime, pickupDate, dropOffDate) {
         const timeCalculation = document.getElementById('timeCalculation');
         const calculatedTime = document.getElementById('calculatedTime');
         const durationBadge = document.getElementById('durationBadge');
         
         if (timeCalculation && calculatedTime && durationBadge) {
-            calculatedTime.textContent = `From ${pickupTime} to ${dropTime} - Total rental duration`;
+            const pickupDateFormatted = new Date(pickupDate).toLocaleDateString();
+            const dropOffDateFormatted = new Date(dropOffDate).toLocaleDateString();
+            
+            if (pickupDate === dropOffDate) {
+                calculatedTime.textContent = `From ${pickTime} to ${dropTime} on ${pickupDateFormatted} - Total rental duration`;
+            } else {
+                calculatedTime.textContent = `From ${pickTime} on ${pickupDateFormatted} to ${dropTime} on ${dropOffDateFormatted} - Total rental duration`;
+            }
             durationBadge.textContent = `${hours} hour${hours > 1 ? 's' : ''}`;
             timeCalculation.style.display = 'block';
         }
@@ -451,7 +583,7 @@ class BikesManager {
             const bike = this.allBikes.find(b => b.id === bikeId);
             
             if (bike) {
-                const totalPrice = bike.basePriceHourly * hours;
+                const totalPrice = bike.pricePerHour * hours;
                 const priceElement = card.querySelector('.total-price');
                 const totalPriceSection = document.getElementById(`totalPrice-${bikeId}`);
                 

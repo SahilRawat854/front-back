@@ -1,7 +1,7 @@
 // SpinGo Frontend Application
 class SpinGoApp {
     constructor() {
-        this.apiBaseUrl = 'http://localhost:8082/api';
+        this.apiBaseUrl = 'http://localhost:8080/api';
         this.isConnected = false;
         this.init();
     }
@@ -16,7 +16,7 @@ class SpinGoApp {
     // API Connection Management
     async checkApiConnection() {
         try {
-            const response = await fetch(`${this.apiBaseUrl}/health`, {
+            const response = await fetch(`${this.apiBaseUrl}/auth/health`, {
                 method: 'GET',
                 headers: {
                     'Content-Type': 'application/json',
@@ -80,38 +80,38 @@ class SpinGoApp {
         const mockBikes = [
             {
                 id: 1,
-                make: 'Honda',
+                brand: 'Honda',
                 model: 'CBR600RR',
                 year: 2023,
-                basePriceHourly: 2075,
-                basePriceDaily: 12450,
-                basePriceMonthly: 249000,
+                pricePerHour: 500,
+                pricePerDay: 3000,
+                pricePerMonth: 60000,
                 description: 'High-performance sports bike perfect for city rides',
-                status: { displayName: 'Available' },
+                status: 'AVAILABLE',
                 imageUrl: 'https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=500&h=300&fit=crop&crop=center'
             },
             {
                 id: 2,
-                make: 'Yamaha',
-                model: 'MT-07',
+                brand: 'Yamaha',
+                model: 'R1',
                 year: 2023,
-                basePriceHourly: 1660,
-                basePriceDaily: 9960,
-                basePriceMonthly: 207500,
-                description: 'Naked bike with excellent handling and comfort',
-                status: { displayName: 'Available' },
+                pricePerHour: 600,
+                pricePerDay: 3600,
+                pricePerMonth: 72000,
+                description: 'Racing-inspired sport bike with advanced technology',
+                status: 'AVAILABLE',
                 imageUrl: 'https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=500&h=300&fit=crop&crop=center'
             },
             {
                 id: 3,
-                make: 'Kawasaki',
-                model: 'Ninja 650',
+                brand: 'Kawasaki',
+                model: 'Ninja',
                 year: 2023,
-                basePriceHourly: 1826,
-                basePriceDaily: 10790,
-                basePriceMonthly: 224100,
-                description: 'Sport touring bike ideal for longer rides',
-                status: { displayName: 'Available' },
+                pricePerHour: 550,
+                pricePerDay: 3300,
+                pricePerMonth: 66000,
+                description: 'Legendary Ninja series for adrenaline seekers',
+                status: 'AVAILABLE',
                 imageUrl: 'https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=500&h=300&fit=crop&crop=center'
             }
         ];
@@ -127,28 +127,28 @@ class SpinGoApp {
             <div class="card bike-card h-100">
                 <div class="position-relative">
                     <img src="${bike.imageUrl || 'https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=500&h=300&fit=crop&crop=center'}" 
-                         class="card-img-top" alt="${bike.make} ${bike.model}" style="height: 200px; object-fit: cover;">
+                         class="card-img-top" alt="${bike.brand} ${bike.model}" style="height: 200px; object-fit: cover;">
                     <div class="position-absolute top-0 end-0 m-2">
-                        <span class="badge bg-success status-badge">${bike.status.displayName}</span>
+                        <span class="badge bg-success status-badge">${bike.status === 'AVAILABLE' ? 'Available' : bike.status}</span>
                     </div>
                 </div>
                 <div class="card-body">
                     <div class="d-flex justify-content-between align-items-start mb-2">
-                        <h5 class="card-title text-white">${bike.year} ${bike.make} ${bike.model}</h5>
+                        <h5 class="card-title text-white">${bike.year} ${bike.brand} ${bike.model}</h5>
                     </div>
                     <p class="card-text text-muted">${bike.description}</p>
                     <div class="row text-center">
                         <div class="col-4">
                             <small class="text-muted">Hourly</small>
-                            <div class="fw-bold text-primary">₹${bike.basePriceHourly.toLocaleString()}</div>
+                            <div class="fw-bold text-primary">₹${bike.pricePerHour.toLocaleString()}</div>
                         </div>
                         <div class="col-4">
                             <small class="text-muted">Daily</small>
-                            <div class="fw-bold text-primary">₹${bike.basePriceDaily.toLocaleString()}</div>
+                            <div class="fw-bold text-primary">₹${bike.pricePerDay.toLocaleString()}</div>
                         </div>
                         <div class="col-4">
                             <small class="text-muted">Monthly</small>
-                            <div class="fw-bold text-primary">₹${bike.basePriceMonthly.toLocaleString()}</div>
+                            <div class="fw-bold text-primary">₹${bike.pricePerMonth.toLocaleString()}</div>
                         </div>
                     </div>
                 </div>
